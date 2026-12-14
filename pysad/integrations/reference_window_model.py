@@ -17,6 +17,24 @@ class ReferenceWindowModel(_BatchModel):
 
     Without ``initial_window_X``, there is no reference window at the start. Until the first window is full, the model trains on all the instances so far when their number is a power of two (1, 2, 4, 8 and so on).
 
+    Examples:
+        Wrap scikit-learn's ``IsolationForest`` and score incoming instances:
+
+        >>> import numpy as np
+        >>> from sklearn.ensemble import IsolationForest
+        >>> from pysad.integrations import ReferenceWindowModel
+        >>> model = ReferenceWindowModel(
+        ...     IsolationForest,
+        ...     window_size=4,
+        ...     sliding_size=2,
+        ...     initial_window_X=np.array([[0.0], [0.1], [0.2], [0.3]]),
+        ...     n_estimators=10,
+        ...     random_state=0,
+        ... )
+        >>> scores = model.fit_score(np.array([[0.4], [5.0]]))
+        >>> scores.shape
+        (2,)
+
     Args:
         model_cls (class): The model class to be instantiated.
         window_size (int): The size of each window.
